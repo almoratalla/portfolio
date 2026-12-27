@@ -18,19 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   })
 
-  // Get all published pages
-  const pages = await payload.find({
-    collection: 'pages',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    where: {
-      _status: {
-        equals: 'published',
-      },
-    },
-  })
-
   const baseUrl = process.env.NEXT_PUBLIC_SERVER_URL || 'https://alainmoratalla.com'
 
   // Static pages
@@ -57,15 +44,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  // Dynamic pages
-  const dynamicPages = pages.docs
-    .filter((page) => page.slug !== 'home') // Exclude home page as it's handled by root
-    .map((page) => ({
-      url: `${baseUrl}/${page.slug}`,
-      lastModified: new Date(page.updatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    }))
-
-  return [...staticPages, ...postPages, ...dynamicPages]
+  return [...staticPages, ...postPages]
 }
