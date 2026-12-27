@@ -12,7 +12,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: 'Alain Moratalla',
-  description: "Let's turn brilliant ideas to income generation solutions",
+  description:
+    'Alain Moratalla is a full stack web developer and engineer from the Philippines who builds web apps, dashboards and tools with React, Next.js and Node.js.',
 }
 export default function RootLayout({
   children,

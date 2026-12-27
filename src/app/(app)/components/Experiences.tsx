@@ -29,6 +29,20 @@ const Experiences = () => {
                     </div>
                 </div>
                 <div className="py-16">
+                    <h4 className="alm-h4">Lead Engineer</h4>
+                    <div className="flex flex-col justify-between md:flex-row flex-nowrap">
+                        <span className="font-semibold">
+                            Samsung Electronics
+                        </span>
+                        <span
+                            className="text-sm font-semibold"
+                            style={{ color: "#3E4C63" }}
+                        >
+                            Aug 2025 - Present
+                        </span>
+                    </div>
+                </div>
+                <div className="py-16">
                     <h4 className="alm-h4">React Developer</h4>
                     <div className="flex flex-col justify-between md:flex-row flex-nowrap">
                         <span className="font-semibold">Asurion</span>
@@ -36,7 +50,7 @@ const Experiences = () => {
                             className="text-sm font-semibold"
                             style={{ color: "#3E4C63" }}
                         >
-                            Mar 2023 - Present
+                            Mar 2023 - Apr 2025
                         </span>
                     </div>
                     <ul className="my-8" style={{ color: "#3E4C63" }}>
