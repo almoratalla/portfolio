@@ -152,12 +152,6 @@
   outline: 0;
 }
 
-.project-image a:hover:before .img,
-.project-image a:focus:before .img {
-  background: transparent;
-  filter: none;
-}
-
 .project-image a::before,
 .project-image a::before {
   content: '';

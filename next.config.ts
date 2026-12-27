@@ -19,38 +19,21 @@ const nextConfig: NextConfig = {
         }
       }) as RemotePattern[]),
     ],
+    // Next.js 16 only allows quality 75 unless others are listed; ImageMedia uses 90
+    qualities: [75, 90],
+    // Uploaded media is loaded from localhost during local development
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
   },
   reactStrictMode: true,
   redirects,
-  webpack(config) {
-    // Grab the existing rule that handles SVG imports
-    const fileLoaderRule = config.module.rules.find((rule) => rule.test?.test?.('.svg'))
-
-    config.module.rules.push(
-      // Reapply the existing rule, but only for svg imports ending in ?url
-      {
-        ...fileLoaderRule,
-        test: /\.svg$/i,
-        resourceQuery: /url/, // *.svg?url
+  turbopack: {
+    rules: {
+      // Import *.svg files as React components
+      '*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js',
       },
-      // Convert all other *.svg imports to React components
-      {
-        test: /\.svg$/i,
-        issuer: fileLoaderRule.issuer,
-        resourceQuery: {
-          not: [...fileLoaderRule.resourceQuery.not, /url/],
-        }, // exclude if *.svg?url
-        use: ['@svgr/webpack'],
-      },
-    )
-
-    // Modify the file loader rule to ignore *.svg, since we have it handled now.
-    fileLoaderRule.exclude = /\.svg$/i
-
-    return config
-  },
-  experimental: {
-    esmExternals: 'loose',
+    },
   },
 }
 
