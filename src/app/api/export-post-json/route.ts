@@ -1,27 +1,10 @@
-import { getPayload } from 'payload'
-import configPromise from '@payload-config'
+import { getPostForExport } from '@/utilities/getPostForExport'
 import { NextResponse } from 'next/server'
 
 export async function GET(request: Request) {
   try {
-    const url = new URL(request.url)
-    const postId = url.searchParams.get('id')
-
-    if (!postId) {
-      return NextResponse.json({ error: 'Post ID is required' }, { status: 400 })
-    }
-
-    const payload = await getPayload({ config: configPromise })
-    
-    const post = await payload.findByID({
-      collection: 'posts',
-      id: postId,
-      depth: 2,
-    })
-
-    if (!post) {
-      return NextResponse.json({ error: 'Post not found' }, { status: 404 })
-    }
+    const { post, error } = await getPostForExport(request)
+    if (error) return error
 
     // Clean up the post data for export
     const exportData = {
