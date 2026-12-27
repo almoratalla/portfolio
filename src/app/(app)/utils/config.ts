@@ -35,6 +35,14 @@ export const contactLinks = {
 
 export const featuredProjects = [
   {
+    name: 'Giku',
+    description:
+      'A budgeting and bill-splitting app for iPhone and Android. Track spending, set budgets, and split costs with friends to see who owes whom.',
+    techStack: ['Typescript', 'React Native', 'Expo', 'Firebase', 'SQLite'],
+    demo: '../showcase/ShowcaseGiku.png',
+    url: 'https://giku.alainmoratalla.com/',
+  },
+  {
     name: 'GuessAI',
     description:
       'GuessAI is a futuristic, playful, and social guessing game powered by artificial intelligence.',
