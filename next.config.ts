@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     ],
     // Next.js 16 only allows quality 75 unless others are listed; ImageMedia uses 90
     qualities: [75, 90],
+    ...(process.env.NODE_ENV === 'development' ? { dangerouslyAllowLocalIP: true } : {}),
   },
   reactStrictMode: true,
   redirects,
