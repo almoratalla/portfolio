@@ -103,13 +103,17 @@ export const CollapsibleSectionComponent: React.FC<Props> = ({
         {!isExpanded && renderCollapsedContent()}
       </div>
 
-      {isExpanded && (
-        <div className="px-4 pb-3 pt-1" id={contentId} role="region" aria-labelledby={headingId}>
-          <div className="prose prose-gray dark:prose-invert max-w-none">
-            <RichText content={content} enableGutter={false} />
-          </div>
+      <div
+        className="px-4 pb-3 pt-1"
+        id={contentId}
+        role="region"
+        aria-labelledby={headingId}
+        hidden={!isExpanded}
+      >
+        <div className="prose prose-gray dark:prose-invert max-w-none">
+          <RichText content={content} enableGutter={false} />
         </div>
-      )}
+      </div>
     </div>
   )
 }
