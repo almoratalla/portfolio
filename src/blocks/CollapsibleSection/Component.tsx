@@ -92,7 +92,7 @@ export const CollapsibleSectionComponent: React.FC<Props> = ({
             }}
             aria-controls={contentId}
             aria-expanded={isExpanded}
-            aria-label={isExpanded ? 'Collapse section' : 'Expand section'}
+            aria-labelledby={headingId}
           >
             <ChevronDown 
               className={`transition-transform text-[#7e00fd] dark:text-[#9d4dff] ${isExpanded ? 'rotate-180 h-4 w-4' : displayMode === 'titleOnly' ? 'h-5 w-5' : 'h-4 w-4'}`} 
