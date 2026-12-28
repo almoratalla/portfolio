@@ -3,6 +3,7 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { CodeBlock, CodeBlockProps } from '@/blocks/Code/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 import { PersonalReflectionBlockComponent } from '@/blocks/PersonalReflection/Component'
+import { CollapsibleSectionComponent } from '@/blocks/CollapsibleSection/Component'
 import React, { Fragment, JSX } from 'react'
 import { CMSLink } from '@/components/Link'
 import { DefaultNodeTypes, SerializedBlockNode } from '@payloadcms/richtext-lexical'
@@ -21,6 +22,7 @@ import type {
   CallToActionBlock as CTABlockProps,
   MediaBlock as MediaBlockProps,
   PersonalReflectionBlock as PersonalReflectionBlockProps,
+  CollapsibleSectionBlock as CollapsibleSectionBlockProps,
 } from '@/payload-types'
 
 export type NodeTypes =
@@ -31,6 +33,7 @@ export type NodeTypes =
       | BannerBlockProps
       | CodeBlockProps
       | PersonalReflectionBlockProps
+      | CollapsibleSectionBlockProps
     >
 
 type Props = {
@@ -133,6 +136,14 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
             case 'personalReflection':
               return (
                 <PersonalReflectionBlockComponent
+                  className="col-start-2 mb-4"
+                  key={index}
+                  {...block}
+                />
+              )
+            case 'collapsibleSection':
+              return (
+                <CollapsibleSectionComponent
                   className="col-start-2 mb-4"
                   key={index}
                   {...block}

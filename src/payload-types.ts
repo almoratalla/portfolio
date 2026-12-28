@@ -1593,6 +1593,38 @@ export interface PersonalReflectionBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CollapsibleSectionBlock".
+ */
+export interface CollapsibleSectionBlock {
+  title: string;
+  initialState?: ('collapsed' | 'expanded') | null;
+  displayMode?: ('titleOnly' | 'titleWithPreview') | null;
+  /**
+   * Brief text to show when collapsed (if Title + Preview Text is selected)
+   */
+  previewText?: string | null;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: string;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  style?: ('default' | 'minimal' | 'bordered' | 'shadowed') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'collapsibleSection';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
