@@ -12,7 +12,7 @@ export const RecentPosts: React.FC<RecentPostsProps> = ({ posts }) => {
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
     })
   }
 
@@ -33,9 +33,7 @@ export const RecentPosts: React.FC<RecentPostsProps> = ({ posts }) => {
       <div className="container mx-auto px-6 md:px-10 2xl:max-w-7xl">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Recent Blog Posts
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Recent Blog Posts</h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Thoughts, reflections, and insights on leadership, technology, and personal growth
           </p>
@@ -83,9 +81,7 @@ export const RecentPosts: React.FC<RecentPostsProps> = ({ posts }) => {
                 </h3>
 
                 {/* Excerpt */}
-                <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-                  {getExcerpt(post)}
-                </p>
+                <p className="text-gray-600 text-sm mb-4 line-clamp-3">{getExcerpt(post)}</p>
 
                 {/* Meta Info */}
                 <div className="flex items-center justify-between text-xs text-gray-500">
@@ -111,12 +107,7 @@ export const RecentPosts: React.FC<RecentPostsProps> = ({ posts }) => {
             className="inline-flex items-center px-8 py-3 bg-brand text-white font-medium rounded-lg hover:bg-brand/90 transition-colors duration-200 shadow-md hover:shadow-lg"
           >
             View All Posts
-            <svg
-              className="ml-2 w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+            <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
